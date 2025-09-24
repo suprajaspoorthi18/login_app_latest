@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Verification Result</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding:24px; background:#f7f7f7; }
+    .card { max-width:700px; margin:24px auto; background:white; padding:22px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.08); text-align:center; }
+    .ok { color: #176f2b; font-weight:700; }
+    .no { color: #b00020; font-weight:700; }
+    a { margin: 8px; display:inline-block; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    {% if verified %}
+      <h2 class="ok">Verified ✅</h2>
+      <p>The submitted details match our records.</p>
+    {% else %}
+      <h2 class="no">Not Verified ❌</h2>
+      <p>The submitted details do not match our records.</p>
+    {% endif %}
+    <hr />
+    <p><strong>Student name:</strong> {{ student_name }}</p>
+    <p><strong>Student ID:</strong> {{ student_id }}</p>
+    <p><strong>University:</strong> {{ university }}</p>
+    <p><strong>Uploaded file:</strong> {{ filename if filename else "No file uploaded" }}</p>
+    <div style="margin-top:16px;">
+      <a href="{{ url_for('verify') }}">Back to verify</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </div>
+</body>
+</html>
