@@ -1,35 +1,70 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html>
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Verification Result</title>
-  <style>
-    body { font-family: Arial, sans-serif; padding:24px; background:#f7f7f7; }
-    .card { max-width:700px; margin:24px auto; background:white; padding:22px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.08); text-align:center; }
-    .ok { color: #176f2b; font-weight:700; }
-    .no { color: #b00020; font-weight:700; }
-    a { margin: 8px; display:inline-block; }
-  </style>
+    <title>Verification Result</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: url("static/images/bg.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .container {
+            width: 400px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        .main-heading {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        p {
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        .status-verified {
+            color: green;
+            font-weight: bold;
+        }
+        .status-not-verified {
+            color: red;
+            font-weight: bold;
+        }
+        a {
+            color: #007BFF;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
 </head>
 <body>
-  <div class="card">
-    {% if verified %}
-      <h2 class="ok">Verified ✅</h2>
-      <p>The submitted details match our records.</p>
-    {% else %}
-      <h2 class="no">Not Verified ❌</h2>
-      <p>The submitted details do not match our records.</p>
-    {% endif %}
-    <hr />
-    <p><strong>Student name:</strong> {{ student_name }}</p>
-    <p><strong>Student ID:</strong> {{ student_id }}</p>
-    <p><strong>University:</strong> {{ university }}</p>
-    <p><strong>Uploaded file:</strong> {{ filename if filename else "No file uploaded" }}</p>
-    <div style="margin-top:16px;">
-      <a href="{{ url_for('verify') }}">Back to verify</a>
-      <a href="{{ url_for('logout') }}">Logout</a>
+    <div class="container">
+        <h1 class="main-heading">VERIFICATION RESULT</h1>
+        <p><b>Student Name:</b> {{ student_name }}</p>
+        <p><b>Student ID:</b> {{ student_id }}</p>
+        <p><b>College:</b> {{ college }}</p>
+        {% if "Verified" in status %}
+            <p class="status-verified">{{ status }}</p>
+        {% else %}
+            <p class="status-not-verified">{{ status }}</p>
+        {% endif %}
+        <br>
+        <a href="{{ url_for('verify') }}">Verify Another Document</a> |
+        <a href="{{ url_for('logout') }}">Logout</a>
     </div>
-  </div>
 </body>
 </html>
